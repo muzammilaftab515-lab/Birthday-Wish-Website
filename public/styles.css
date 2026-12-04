@@ -877,3 +877,116 @@ main {
         transition: none !important;
     }
 }
+
+
+/* =========================================
+   CREATOR PAGE — ENABLE VERTICAL SCROLL
+   Other pages keep their existing layout
+========================================= */
+
+body.creator-page {
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    align-items: flex-start;
+}
+
+body.creator-page main {
+    height: auto !important;
+    max-height: none !important;
+}
+
+body.creator-page #view-creator {
+    height: auto !important;
+    min-height: calc(100vh - 48px);
+    min-height: calc(100svh - 48px);
+    overflow: visible !important;
+}
+
+body.creator-page .creator-card {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+
+/* ==============================================
+   FINAL SCROLL FIX — ONLY WHITE CARD SCROLLS
+   ============================================== */
+
+/* Apply only while the creator form is visible */
+body:has(#view-creator:not([hidden])) {
+    height: 100vh !important;
+    height: 100svh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: 12px 18px !important;
+    align-items: flex-start !important;
+}
+
+/* Keep outer layout fixed */
+body:has(#view-creator:not([hidden])) main {
+    width: 100% !important;
+    height: calc(100svh - 24px) !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+}
+
+/* Make the central white card independently scrollable */
+body:has(#view-creator:not([hidden])) #view-creator {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    scrollbar-width: thin !important;
+    scrollbar-color: #c77c8e transparent !important;
+
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Visible scrollbar in Chrome and Edge */
+body:has(#view-creator:not([hidden])) #view-creator::-webkit-scrollbar {
+    display: block !important;
+    width: 6px !important;
+}
+
+body:has(#view-creator:not([hidden])) #view-creator::-webkit-scrollbar-thumb {
+    background: #c77c8e;
+    border-radius: 10px;
+}
+
+body:has(#view-creator:not([hidden])) #view-creator::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Tablet */
+@media (max-width: 640px) {
+    body:has(#view-creator:not([hidden])) {
+        padding: 12px !important;
+    }
+
+    body:has(#view-creator:not([hidden])) main {
+        height: calc(100svh - 24px) !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 440px) {
+    body:has(#view-creator:not([hidden])) {
+        padding: 10px !important;
+    }
+
+    body:has(#view-creator:not([hidden])) main {
+        height: calc(100svh - 20px) !important;
+    }
+}

@@ -48,12 +48,21 @@
   }
 
   /* ---------- Views ---------- */
-  function showView(id) {
-    ['view-creator', 'view-gate', 'view-exp'].forEach(v => $(v).hidden = (v !== id));
-    const h = $(id).querySelector('h1');
-    if (h) h.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-  }
+  
+function showView(id) {
+  ['view-creator', 'view-gate', 'view-exp'].forEach(v => {
+    $(v).hidden = (v !== id);
+  });
+
+  // Enable scrolling only on the creator page
+  document.body.classList.toggle('creator-page', id === 'view-creator');
+
+  const h = $(id).querySelector('h1');
+  if (h) h.focus({ preventScroll: true });
+
+  window.scrollTo(0, 0);
+}
+
   function showStage(id) {
     document.querySelectorAll('.stage').forEach(s => s.hidden = (s.id !== id));
     const h = $(id).querySelector('h1,h2');
