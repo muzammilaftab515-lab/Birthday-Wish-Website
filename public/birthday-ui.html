@@ -1,0 +1,158 @@
+<div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main">
+    <!-- CREATOR -->
+    <section id="view-creator" class="card creator-card" aria-labelledby="h-creator" hidden>
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <span>MAKE IT MEMORABLE</span>
+      </div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE SURPRISE, A LOT OF LOVE</div>
+      <h1 id="h-creator" tabindex="-1">Create a birthday <span class="gradient-text">surprise</span></h1>
+      <p class="lead">Put your thoughts together and turn them into a beautiful moment they'll remember.</p>
+      <div class="step-line"><span class="step-number">01</span><span>Your surprise details</span><span class="step-rule"></span><span class="step-caption">PERSONALIZE</span></div>
+      <p id="notice" class="notice" role="alert" hidden></p>
+
+      <form id="creator-form" novalidate>
+        <div class="field">
+          <label for="f-name">Birthday person's name <span class="required">*</span></label>
+          <input id="f-name" maxlength="40" autocomplete="off" placeholder="Who are we celebrating?" aria-describedby="e-name">
+          <p class="err" id="e-name" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-wish">Your birthday wish <span class="required">*</span></label>
+          <textarea id="f-wish" rows="4" maxlength="600" placeholder="Write something heartfelt and special..." aria-describedby="e-wish"></textarea>
+          <p class="field-meta">A message from the heart · Up to 600 characters</p>
+          <p class="err" id="e-wish" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-future">A message for their future <span class="required">*</span></label>
+          <textarea id="f-future" rows="4" maxlength="600" placeholder="Share your hopes and wishes for their future..." aria-describedby="e-future"></textarea>
+          <p class="field-meta">Make their next chapter feel special</p>
+          <p class="err" id="e-future" role="alert"></p>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="f-sender">Your name</label>
+            <input id="f-sender" maxlength="40" autocomplete="given-name" placeholder="Who is this from?">
+          </div>
+          <div class="field">
+            <label for="f-phone">Your WhatsApp number <span class="required">*</span></label>
+            <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="923001234567" aria-describedby="h-phone e-phone">
+            <p class="err" id="e-phone" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="section-divider"><span></span></div>
+        <div class="field">
+          <div class="label-row">
+            <label for="f-photos">Add your photos <span class="optional">OPTIONAL</span></label>
+            <span class="photo-limit">0–6 photos</span>
+          </div>
+          <button type="button" class="upload-zone" id="btn-pick-photos" aria-describedby="h-photos e-photos">
+            <span class="upload-icon" aria-hidden="true">＋</span>
+            <span class="upload-title">Choose photos to upload</span>
+            <span class="upload-subtitle">JPG, PNG or WebP · Up to 6 images</span>
+          </button>
+          <input id="f-photos" class="file-input" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="h-photos e-photos">
+          <p class="hint photo-count" id="photo-count" role="status"></p>
+          <ul id="photo-list" class="photo-list"></ul>
+        </div>
+
+        <div class="form-actions">
+          <p id="busy" class="hint" role="status"></p>
+          <div class="row">
+            <button type="button" class="btn btn-secondary" id="btn-preview"><span aria-hidden="true">◉</span> Preview surprise</button>
+            <button type="submit" class="btn btn-primary" id="btn-generate">Generate my link <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="secure-note"><span aria-hidden="true">✧</span> Your surprise and photos are saved to MongoDB when you generate your link.</p>
+        </div>
+      </form>
+
+      <div id="link-box" class="linkbox" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>Your surprise is ready!</h2>
+        <p class="link-intro">Your surprise is saved online. Copy this short link and send it to someone special.</p>
+        <label for="out-link">Your birthday surprise link</label>
+        <input id="out-link" readonly>
+        <p id="link-len" class="hint"></p>
+        <div class="row link-actions">
+          <button type="button" class="btn btn-primary" id="btn-copy">Copy link</button>
+          <button type="button" class="btn btn-secondary" id="btn-share" hidden>Share</button>
+        </div>
+        <p id="copy-status" class="ok" role="status"></p>
+        <p id="host-warn" class="notice" role="alert" hidden>This link points to your own computer or a local file, so your friend can't open it. Deploy the app first, then generate the link from the deployed page.</p>
+        <div class="privacy-note">
+          <strong>Privacy note</strong>
+          <p>Anyone who has the surprise link can view its birthday message and photos. Your WhatsApp number is used to create the reply button and is visible to the recipient. Only share the link with the intended person.</p>
+        </div>
+      </div>
+
+      
+      <footer class="site-footer">MADE WITH <span>♥</span> FOR YOUR SPECIAL MOMENTS</footer>
+    </section>
+
+    <!-- RECIPIENT: NAME GATE -->
+    <section id="view-gate" class="card center recipient-card" aria-labelledby="h-gate" hidden>
+      <div class="recipient-art" aria-hidden="true"><span>🎁</span><i>✦</i><b>♥</b></div>
+      <div class="eyebrow centered-eyebrow">SOMETHING SPECIAL FOR YOU</div>
+      <h1 id="h-gate" tabindex="-1">A surprise is <span class="gradient-text">waiting</span></h1>
+      <p class="lead">Someone special has prepared a little birthday moment just for you.</p>
+      <form id="gate-form" novalidate>
+        <label for="g-name">First, what's your name?</label>
+        <input id="g-name" maxlength="40" autocomplete="given-name" placeholder="Enter your name" aria-describedby="e-gate">
+        <p class="err" id="e-gate" role="alert"></p>
+        <button class="btn btn-primary full-btn" type="submit">Open my surprise <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="hint gate-footer"><a href="./">Create your own surprise</a></p>
+    </section>
+
+    <!-- RECIPIENT: EXPERIENCE -->
+    <section id="view-exp" class="card center experience-card" aria-labelledby="h-exp" hidden>
+      <p id="preview-bar" class="notice preview-notice" hidden>Preview mode. <button type="button" class="linkbtn" id="btn-back">Back to editor</button></p>
+      <div class="experience-top"><span class="brand-mark">✦</span><span>A MOMENT MADE FOR YOU</span><span class="brand-mark">✦</span></div>
+      <div class="stage" id="st-hello">
+        <div class="birthday-illustration" aria-hidden="true"><span>🎂</span><i>✦</i><b>✧</b></div>
+        <div class="eyebrow centered-eyebrow">TODAY IS ALL ABOUT YOU</div>
+        <h1 id="h-exp" tabindex="-1">Happy Birthday, <span class="name" id="x-name"></span>!</h1>
+        <p id="x-by" class="hint"></p>
+        <p class="wish" id="x-wish"></p>
+        <button type="button" class="btn btn-primary full-btn" data-next="st-photos">See your memories <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="stage" id="st-photos" hidden>
+        <div class="eyebrow centered-eyebrow">THE GOOD TIMES</div>
+        <h2 tabindex="-1">Some happy memories</h2>
+        <p class="lead">A few moments worth keeping close.</p>
+        <div id="gallery" class="gallery"></div>
+        <p id="no-photos" hidden>No photos were added, but the thought is what counts.</p>
+        <button type="button" class="btn btn-primary full-btn" data-next="st-cake">Go to the cake <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="stage" id="st-cake" hidden>
+        <div class="eyebrow centered-eyebrow">MAKE A WISH</div>
+        <h2 tabindex="-1">Your birthday cake</h2>
+        <p class="lead">It's your moment. Make a wish before you cut the cake!</p>
+        <div class="cake" id="cake" aria-hidden="true"></div>
+        <p id="cake-status" class="ok" role="status"></p>
+        <button type="button" class="btn btn-primary full-btn" id="btn-cut">Cut the cake <span aria-hidden="true">✦</span></button>
+        <button type="button" class="btn btn-secondary full-btn" id="btn-forward" data-next="st-future" hidden>One last thing <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="stage" id="st-future" hidden>
+        <div class="birthday-illustration small-illustration" aria-hidden="true"><span>💌</span></div>
+        <div class="eyebrow centered-eyebrow">A NOTE FOR TOMORROW</div>
+        <h2 tabindex="-1">For your future</h2>
+        <p class="lead">A little wish for all the wonderful things ahead.</p>
+        <p class="wish" id="x-future"></p>
+        <div class="row"><a class="btn btn-primary full-btn" id="btn-reply" href="#" target="_blank" rel="noopener noreferrer" hidden>Reply to the surprise <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <footer class="site-footer">MADE WITH <span>♥</span> FOR YOUR SPECIAL MOMENTS</footer>
+    </section>
+  </main>
